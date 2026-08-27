@@ -27,7 +27,7 @@
         "direction": "hacia good"
       }
     ],
-    "memo": "El score de riesgo del modelo es 0.12, por debajo del umbral de decisión de 0.25. Las razones principales que apuntan hacia una recomendación de aprobar son: el estado de la cuenta corriente (no tiene cuenta corriente) y la duración del préstamo (15 meses), ambos factores positivos. Además, el propósito del préstamo (radio/tv) y la falta de otros planes de cuotas también contribuyen positivamente. Borrador para revisión de un analista humano; no constituye la decisión final."
+    "memo": "Bajo el score de riesgo del modelo de 0.12, que es menor al umbral de decisión de 0.25, se recomienda aprobar la solicitud. Las razones principales son: el estado de la cuenta corriente es \"sin cuenta corriente\" (indicativo de buena situación financiera), la duración del préstamo es de 15 meses (beneficioso), no hay otros planes de financiamiento (positivo) y el propósito es para la compra de radio/tv (favorable). Borrador para revisión de un analista humano; no constituye la decisión final."
   },
   "rechazo claro": {
     "score": 0.593,
@@ -57,7 +57,7 @@
         "direction": "hacia bad"
       }
     ],
-    "memo": "El score de riesgo del modelo es 0.59, superando el umbral de decisión de 0.25. La decisión recomendada por el modelo es denegar. Las razones principales son: el estado de la cuenta corriente indica un saldo de 0-200 DM (indicativo de riesgo), la propiedad no está especificada o no se posee, la duración del préstamo es de 36 meses, y la empleabilidad es de menos de un año. Borrador para revisión de un analista humano; no constituye la decisión final."
+    "memo": "El score de riesgo del modelo es 0.59, superando el umbral de decisión de 0.25. La decisión recomendada es denegar. Las razones principales son: el estado de la cuenta corriente indica un saldo inferior a 200 DM, lo cual es negativo; la propiedad no está especificada o no se posee ninguna; la duración del préstamo es de 36 meses; y la empleabilidad es de menos de un año. Borrador para revisión de un analista humano; no constituye la decisión final."
   },
   "caso límite": {
     "score": 0.25,
@@ -87,6 +87,6 @@
         "direction": "hacia bad"
       }
     ],
-    "memo": "El score de riesgo del modelo es 0.25, alcanzando el umbral de decisión. La decisión recomendada es denegar. Las razones principales son: el estado de la cuenta corriente es < 0 DM (riesgo), la propiedad es inmueble (buen indicador), la duración del préstamo es 12 meses (buen indicador) y el propósito es un automóvil nuevo (riesgo). Borrador para revisión de un analista humano; no constituye la decisión final."
+    "memo": "El score de riesgo del modelo es 0.25, alcanzando el umbral de decisión. La recomendación del modelo es denegar la solicitud. Las razones principales son: el estado de la cuenta corriente es negativo (< 0 DM), la propiedad es inmueble (hacia buen riesgo), la duración del préstamo es de 12 meses (hacia buen riesgo) y el propósito es un automóvil nuevo (hacia riesgo). Borrador para revisión de un analista humano; no constituye la decisión final."
   }
 }
