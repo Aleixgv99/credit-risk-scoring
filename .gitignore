@@ -1,0 +1,25 @@
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.env
+
+# Modelos entrenados: regenerables ejecutando los notebooks en orden (00 → 05).
+# Los pickles no se versionan: cambian en cada ejecución y se rompen al cambiar
+# de versión de scikit-learn.
+models/
+
+# Datos grandes o no redistribuibles (Lending Club, Freddie Mac).
+# Se descargan con `creditrisk fetch`; ver README.
+data/external/
+data/interim/
+data/processed/
+*.parquet
+!data/samples/*.parquet
+
+# Sitio renderizado (Quarto)
+_site/
+.quarto/
+_freeze/
