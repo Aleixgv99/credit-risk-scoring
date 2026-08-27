@@ -1,0 +1,92 @@
+{
+  "aprobación clara": {
+    "score": 0.116,
+    "reasons": [
+      {
+        "feature": "checking_account_status",
+        "value": "no checking account",
+        "shap_value": -0.694,
+        "direction": "hacia good"
+      },
+      {
+        "feature": "duration_months",
+        "value": "15",
+        "shap_value": -0.114,
+        "direction": "hacia good"
+      },
+      {
+        "feature": "other_installment_plans",
+        "value": "none",
+        "shap_value": -0.089,
+        "direction": "hacia good"
+      },
+      {
+        "feature": "purpose",
+        "value": "radio/tv",
+        "shap_value": -0.087,
+        "direction": "hacia good"
+      }
+    ],
+    "memo": "El score de riesgo del modelo es 0.12, por debajo del umbral de decisión de 0.25. Las razones principales que apuntan hacia una recomendación de aprobar son: el estado de la cuenta corriente (no tiene cuenta corriente) y la duración del préstamo (15 meses), ambos factores positivos. Además, el propósito del préstamo (radio/tv) y la falta de otros planes de cuotas también contribuyen positivamente. Borrador para revisión de un analista humano; no constituye la decisión final."
+  },
+  "rechazo claro": {
+    "score": 0.593,
+    "reasons": [
+      {
+        "feature": "checking_account_status",
+        "value": "0-200 DM",
+        "shap_value": 0.441,
+        "direction": "hacia bad"
+      },
+      {
+        "feature": "property",
+        "value": "unknown/none",
+        "shap_value": 0.291,
+        "direction": "hacia bad"
+      },
+      {
+        "feature": "duration_months",
+        "value": "36",
+        "shap_value": 0.169,
+        "direction": "hacia bad"
+      },
+      {
+        "feature": "employment_since",
+        "value": "< 1 year",
+        "shap_value": 0.14,
+        "direction": "hacia bad"
+      }
+    ],
+    "memo": "El score de riesgo del modelo es 0.59, superando el umbral de decisión de 0.25. La decisión recomendada por el modelo es denegar. Las razones principales son: el estado de la cuenta corriente indica un saldo de 0-200 DM (indicativo de riesgo), la propiedad no está especificada o no se posee, la duración del préstamo es de 36 meses, y la empleabilidad es de menos de un año. Borrador para revisión de un analista humano; no constituye la decisión final."
+  },
+  "caso límite": {
+    "score": 0.25,
+    "reasons": [
+      {
+        "feature": "checking_account_status",
+        "value": "< 0 DM",
+        "shap_value": 0.321,
+        "direction": "hacia bad"
+      },
+      {
+        "feature": "property",
+        "value": "real estate",
+        "shap_value": -0.302,
+        "direction": "hacia good"
+      },
+      {
+        "feature": "duration_months",
+        "value": "12",
+        "shap_value": -0.268,
+        "direction": "hacia good"
+      },
+      {
+        "feature": "purpose",
+        "value": "car (new)",
+        "shap_value": 0.097,
+        "direction": "hacia bad"
+      }
+    ],
+    "memo": "El score de riesgo del modelo es 0.25, alcanzando el umbral de decisión. La decisión recomendada es denegar. Las razones principales son: el estado de la cuenta corriente es < 0 DM (riesgo), la propiedad es inmueble (buen indicador), la duración del préstamo es 12 meses (buen indicador) y el propósito es un automóvil nuevo (riesgo). Borrador para revisión de un analista humano; no constituye la decisión final."
+  }
+}

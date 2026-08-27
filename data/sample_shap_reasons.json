@@ -1,0 +1,89 @@
+{
+  "aprobación clara": {
+    "score": 0.116,
+    "reasons": [
+      {
+        "feature": "checking_account_status",
+        "value": "no checking account",
+        "shap_value": -0.694,
+        "direction": "hacia good"
+      },
+      {
+        "feature": "duration_months",
+        "value": "15",
+        "shap_value": -0.114,
+        "direction": "hacia good"
+      },
+      {
+        "feature": "other_installment_plans",
+        "value": "none",
+        "shap_value": -0.089,
+        "direction": "hacia good"
+      },
+      {
+        "feature": "purpose",
+        "value": "radio/tv",
+        "shap_value": -0.087,
+        "direction": "hacia good"
+      }
+    ]
+  },
+  "rechazo claro": {
+    "score": 0.593,
+    "reasons": [
+      {
+        "feature": "checking_account_status",
+        "value": "0-200 DM",
+        "shap_value": 0.441,
+        "direction": "hacia bad"
+      },
+      {
+        "feature": "property",
+        "value": "unknown/none",
+        "shap_value": 0.291,
+        "direction": "hacia bad"
+      },
+      {
+        "feature": "duration_months",
+        "value": "36",
+        "shap_value": 0.169,
+        "direction": "hacia bad"
+      },
+      {
+        "feature": "employment_since",
+        "value": "< 1 year",
+        "shap_value": 0.14,
+        "direction": "hacia bad"
+      }
+    ]
+  },
+  "caso límite": {
+    "score": 0.25,
+    "reasons": [
+      {
+        "feature": "checking_account_status",
+        "value": "< 0 DM",
+        "shap_value": 0.321,
+        "direction": "hacia bad"
+      },
+      {
+        "feature": "property",
+        "value": "real estate",
+        "shap_value": -0.302,
+        "direction": "hacia good"
+      },
+      {
+        "feature": "duration_months",
+        "value": "12",
+        "shap_value": -0.268,
+        "direction": "hacia good"
+      },
+      {
+        "feature": "purpose",
+        "value": "car (new)",
+        "shap_value": 0.097,
+        "direction": "hacia bad"
+      }
+    ]
+  }
+}
