@@ -17,6 +17,42 @@ Plantilla a copiar en cada sesión:
 
 <!-- Nuevas entradas debajo de esta línea, la más reciente arriba -->
 
+## 2026-08-27 (6) — sesión larga
+- Qué me proponía: dejar de hacer notebooks sueltos y decidir en qué se convierte
+  esto. La pregunta real: cómo pasar de "tutorial de ML con datos de crédito" a
+  algo que enseñe riesgo de crédito de verdad, de cero a avanzado.
+- Qué hice / aprendí: plan del curso completo (~23 posts, 7 partes) y los tres
+  primeros pasos de ingeniería. La tesis que lo vertebra todo y que me faltaba:
+  **un modelo de crédito no es un clasificador, es un input a una decisión de
+  precio y de capital bajo restricción regulatoria**. De ahí se deriva por qué el
+  AUC es la métrica equivocada, por qué el corte no es 0.5, y por qué la
+  industria sigue usando scorecards de puntos en 2026.
+
+  Investigando salieron cuatro cosas que no sabía:
+  - Lending Club publica las solicitudes **rechazadas** (~27M). Casi ningún
+    dataset público las trae, y sin ellas no se puede enseñar reject inference.
+  - En Freddie Mac, la amortización anticipada compite con el impago como evento:
+    que te devuelvan el dinero antes **también es una pérdida**. Riesgos
+    competitivos, no clasificación binaria.
+  - La literatura dice que el reject inference a menudo **no** mejora el
+    scorecard. Otro resultado incómodo que habrá que reportar tal cual.
+  - El EU AI Act clasifica el scoring de crédito a personas físicas como Anexo III
+    (alto riesgo). El deadline era el 2-ago-2026 y el Digital Omnibus (Reglamento
+    2026/1744, DOUE 24-jul-2026) lo movió a **2-dic-2027**. De hace un mes.
+
+  Ingeniería: paquete `creditrisk` (config, plotting, data.german), los 6
+  notebooks migrados a imports en vez de rutas `"../data/"`, tests que protegen
+  las cifras publicadas, CI en verde, Makefile. Reejecutados los 6: AUC 0.803,
+  KS 0.522, coste 123 — nada se movió.
+- Qué se rompió o me sorprendió: **el repo tenía cero commits.** Cinco semanas de
+  trabajo existían solo en el portátil, con un remoto configurado que nunca había
+  usado. También: los 6 notebooks apuntaban a un kernel (`credit-risk-scoring`)
+  que solo existe en mi máquina — cualquiera que los abriera recibía "kernel not
+  found". Dos bugs invisibles desde dentro y obvios desde fuera.
+- Siguiente paso concreto: fontanería de datos (registry + fetch + doctor) y
+  empezar la Parte II con el post de la economía del préstamo — de dónde sale de
+  verdad la matriz de costes 5:1.
+
 ## 2026-08-27 (5) — sesión larga
 - Qué me proponía: Semana 5 — cerrar el roadmap v1 con un LLM que traduzca las
   razones SHAP de la Semana 4 en un credit memo en lenguaje natural.
