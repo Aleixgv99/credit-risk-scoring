@@ -1,0 +1,478 @@
+<title>Cómo Presta un Banco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,800;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --ink:        #101B2D;
+    --ink-soft:   #2A3A52;
+    --muted:      #5D6B80;
+    --faint:      #8E9AAC;
+    --ground:     #F6F8FB;
+    --surface:    #FFFFFF;
+    --sunken:     #EDF1F7;
+    --rule:       #D6DEE9;
+    --rule-soft:  #E6EBF2;
+    --good:       #2D5BA8;
+    --good-wash:  #E8EEF8;
+    --bad:        #A33A3A;
+    --bad-wash:   #F7EAEA;
+    --amber:      #96702A;
+    --amber-wash: #F7F0E1;
+    --shadow:     0 1px 2px rgba(16,27,45,.06), 0 8px 24px rgba(16,27,45,.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink:        #E8EDF5;
+      --ink-soft:   #C3CEDE;
+      --muted:      #90A0B8;
+      --faint:      #64748E;
+      --ground:     #0C1420;
+      --surface:    #121C2B;
+      --sunken:     #16212F;
+      --rule:       #263449;
+      --rule-soft:  #1D2A3B;
+      --good:       #7BA5E0;
+      --good-wash:  #17253C;
+      --bad:        #DE8B8B;
+      --bad-wash:   #33201F;
+      --amber:      #D6AE6A;
+      --amber-wash: #2D2416;
+      --shadow:     0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ink:        #E8EDF5;
+    --ink-soft:   #C3CEDE;
+    --muted:      #90A0B8;
+    --faint:      #64748E;
+    --ground:     #0C1420;
+    --surface:    #121C2B;
+    --sunken:     #16212F;
+    --rule:       #263449;
+    --rule-soft:  #1D2A3B;
+    --good:       #7BA5E0;
+    --good-wash:  #17253C;
+    --bad:        #DE8B8B;
+    --bad-wash:   #33201F;
+    --amber:      #D6AE6A;
+    --amber-wash: #2D2416;
+    --shadow:     0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 6rem;
+  }
+
+  /* ---------- typographic scale ---------- */
+  h1, h2, h3 { font-family: Spectral, Georgia, serif; text-wrap: balance; margin: 0; }
+  h1 { font-weight: 800; font-size: clamp(2.1rem, 5.2vw, 3.4rem); line-height: 1.1; letter-spacing: -.015em; }
+  h2 { font-weight: 700; font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; }
+  h3 { font-weight: 600; font-size: 1.08rem; line-height: 1.3; }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  a { color: var(--good); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--good); outline-offset: 3px; border-radius: 2px; }
+
+  /* ---------- hero ---------- */
+  header.hero { padding: clamp(3.5rem, 9vw, 6rem) 0 3rem; }
+
+  .hero-rule {
+    height: 3px;
+    background: linear-gradient(90deg, var(--good) 0%, var(--good) 62%, var(--bad) 62%, var(--bad) 100%);
+    margin-bottom: 2.25rem;
+  }
+
+  .pull {
+    font-family: Spectral, Georgia, serif;
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    border-left: 3px solid var(--bad);
+    padding-left: 1.25rem;
+    margin: 2rem 0 0;
+    max-width: 34em;
+  }
+
+  .lede { font-size: 1.06rem; color: var(--muted); max-width: 40em; margin: 1.75rem 0 0; }
+
+  .thesis {
+    margin-top: 2.5rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--good);
+    padding: 1.5rem 1.75rem;
+    box-shadow: var(--shadow);
+  }
+  .thesis p { margin: .6rem 0 0; font-size: 1.06rem; }
+  .thesis strong { color: var(--good); font-weight: 600; }
+
+  /* ---------- section frame ---------- */
+  section { margin-top: clamp(3.5rem, 8vw, 5.5rem); }
+  .sec-head { border-bottom: 2px solid var(--ink); padding-bottom: .7rem; margin-bottom: 2rem; }
+  .sec-head p { margin: .7rem 0 0; color: var(--muted); max-width: 44em; }
+
+  /* ---------- the arc strip ---------- */
+  .arc { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  @media (min-width: 760px) { .arc { grid-template-columns: repeat(6, 1fr); } }
+
+  .arc-step { background: var(--surface); padding: 1.1rem 1rem 1.25rem; display: flex; flex-direction: column; gap: .45rem; }
+  .arc-part { font-family: "IBM Plex Mono", monospace; font-size: .7rem; letter-spacing: .1em; color: var(--faint); }
+  .arc-q { font-family: Spectral, Georgia, serif; font-size: 1.02rem; font-weight: 600; line-height: 1.25; }
+  .arc-m { font-family: "IBM Plex Mono", monospace; font-size: .74rem; color: var(--good); line-height: 1.45; }
+  .arc-step:last-child .arc-m { color: var(--bad); }
+
+  /* ---------- ledger ---------- */
+  .band { margin-top: 2.5rem; border: 1px solid var(--rule); background: var(--surface); box-shadow: var(--shadow); }
+
+  .band-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--sunken);
+    border-bottom: 1px solid var(--rule);
+  }
+  .band-num {
+    font-family: "IBM Plex Mono", monospace; font-size: .78rem; font-weight: 600;
+    letter-spacing: .1em; color: var(--good);
+  }
+  .band-title { font-family: Spectral, Georgia, serif; font-size: 1.22rem; font-weight: 700; }
+  .band-note { font-size: .87rem; color: var(--muted); margin-left: auto; }
+
+  .row {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: .3rem 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .row:last-child { border-bottom: 0; }
+  @media (min-width: 760px) {
+    .row { grid-template-columns: 3rem minmax(0, 1.35fr) minmax(0, 1fr) 6.5rem; align-items: baseline; }
+  }
+
+  .row-n { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; font-size: .9rem; color: var(--faint); }
+  .row-t { font-weight: 500; line-height: 1.4; }
+  .row-d { font-size: .87rem; color: var(--muted); line-height: 1.45; }
+  .row-d code {
+    font-family: "IBM Plex Mono", monospace; font-size: .82em;
+    background: var(--sunken); padding: .1em .38em; border: 1px solid var(--rule-soft);
+    color: var(--ink-soft);
+  }
+
+  .pill {
+    justify-self: start;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: .68rem; letter-spacing: .07em; text-transform: uppercase;
+    padding: .2rem .5rem; border: 1px solid currentColor; white-space: nowrap;
+  }
+  .pill.done { color: var(--good);  background: var(--good-wash); }
+  .pill.wip  { color: var(--amber); background: var(--amber-wash); }
+
+  /* ---------- data tiers ---------- */
+  .tiers { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  @media (min-width: 720px) { .tiers { grid-template-columns: repeat(3, 1fr); } }
+  .tier { background: var(--surface); padding: 1.4rem 1.35rem; display: flex; flex-direction: column; gap: .55rem; }
+  .tier-n { font-family: "IBM Plex Mono", monospace; font-size: .72rem; letter-spacing: .12em; color: var(--faint); }
+  .tier h3 { font-family: Spectral, Georgia, serif; }
+  .tier-size { font-family: "IBM Plex Mono", monospace; font-size: .78rem; color: var(--good); }
+  .tier p { margin: 0; font-size: .89rem; color: var(--muted); line-height: 1.5; }
+  .tier-un { margin-top: auto; padding-top: .8rem; border-top: 1px dashed var(--rule); font-size: .84rem; }
+  .tier-un b { font-weight: 600; color: var(--ink-soft); }
+
+  /* ---------- differentiators ---------- */
+  .diffs { display: grid; gap: 1.5rem; }
+  @media (min-width: 720px) { .diffs { grid-template-columns: 1fr 1fr; gap: 1.75rem 2.5rem; } }
+  .diff { border-top: 2px solid var(--bad); padding-top: 1rem; }
+  .diff h3 { margin-bottom: .45rem; }
+  .diff p { margin: 0; font-size: .93rem; color: var(--muted); }
+
+  /* ---------- footer ---------- */
+  footer { margin-top: clamp(4rem, 9vw, 6rem); border-top: 2px solid var(--ink); padding-top: 1.75rem; }
+  .foot-grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 720px) { .foot-grid { grid-template-columns: 1.4fr 1fr; gap: 3rem; } }
+  footer p { margin: 0 0 .8rem; font-size: .89rem; color: var(--muted); }
+  .disclaimer { border: 1px solid var(--rule); background: var(--sunken); padding: 1rem 1.15rem; font-size: .85rem; }
+  .disclaimer b { color: var(--ink-soft); }
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-rule"></div>
+    <p class="eyebrow">Curso abierto · 23 entregas · en construcción</p>
+    <h1>Cómo presta un banco</h1>
+    <p class="pull">«Entrené un modelo de crédito con 0,803 de AUC. Un banco no lo habría aprobado.»</p>
+    <p class="lede">
+      Riesgo de crédito desde cero: por qué un banco presta dinero, cómo decide si se lo van a
+      devolver, cuánto capital le obliga a guardar el regulador y qué puede y no puede decirle
+      a quien rechaza. Con código, datos reales y los resultados incómodos incluidos.
+    </p>
+
+    <div class="thesis">
+      <p class="eyebrow">La tesis</p>
+      <p>
+        Un modelo de crédito <strong>no es un clasificador</strong>. Es un input a una decisión
+        de <strong>precio</strong> y de <strong>capital</strong> bajo restricción regulatoria.
+      </p>
+      <p style="color: var(--muted); font-size: .95rem;">
+        De ahí se deriva todo lo demás: por qué el AUC es la métrica equivocada, por qué el punto
+        de corte nunca es 0,5, y por qué la industria sigue firmando scorecards de puntos en 2026.
+      </p>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <h2>La pregunta cambia en cada parte</h2>
+      <p>
+        Lo que se le exige al modelo no es lo mismo al principio que al final. Ese desplazamiento
+        —de «¿discrimina?» a «¿es legal?»— es el arco del curso.
+      </p>
+    </div>
+
+    <div class="arc">
+      <div class="arc-step">
+        <span class="arc-part">PARTE I</span>
+        <span class="arc-q">¿Separa buenos de malos?</span>
+        <span class="arc-m">AUC · KS</span>
+      </div>
+      <div class="arc-step">
+        <span class="arc-part">PARTE II–III</span>
+        <span class="arc-q">¿Cuánto cuesta equivocarse?</span>
+        <span class="arc-m">coste esperado</span>
+      </div>
+      <div class="arc-step">
+        <span class="arc-part">PARTE IV</span>
+        <span class="arc-q">¿Cuándo falla, no solo si falla?</span>
+        <span class="arc-m">PD(t) · hazard</span>
+      </div>
+      <div class="arc-step">
+        <span class="arc-part">PARTE V</span>
+        <span class="arc-q">¿Gana dinero? ¿Cuánto capital exige?</span>
+        <span class="arc-m">EMP · RAROC · RWA</span>
+      </div>
+      <div class="arc-step">
+        <span class="arc-part">PARTE VI</span>
+        <span class="arc-q">¿Es legal? ¿Es justo?</span>
+        <span class="arc-m">reason codes · DI</span>
+      </div>
+      <div class="arc-step">
+        <span class="arc-part">PARTE VII</span>
+        <span class="arc-q">Entonces, ¿qué decides?</span>
+        <span class="arc-m">aprobar · precio</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>El recorrido</h2>
+      <p>
+        Cada parte se publica y se sostiene sola. Los notebooks son la narrativa; lo que se
+        reutiliza o tiene una respuesta verificable acaba en el paquete <code style="font-family:'IBM Plex Mono',monospace;font-size:.85em">creditrisk</code>.
+      </p>
+    </div>
+
+    <div class="band">
+      <div class="band-head">
+        <span class="band-num">PARTE I</span>
+        <span class="band-title">El pipeline ingenuo</span>
+        <span class="band-note">Todo lo que un curso de ML te dice que hagas</span>
+      </div>
+      <div class="row"><span class="row-n">00</span><span class="row-t">Framing y carga de datos</span><span class="row-d">German Credit, 1.000 solicitantes. Por qué empezar con un juguete.</span><span class="pill done">Publicado</span></div>
+      <div class="row"><span class="row-n">01</span><span class="row-t">Baseline: regresión logística y AUC</span><span class="row-d">AUC 0,803. La primera cifra de referencia.</span><span class="pill done">Publicado</span></div>
+      <div class="row"><span class="row-n">02</span><span class="row-t">Calibración, KS y matriz de costes</span><span class="row-d">Mover el corte de 0,50 a 0,25 baja el coste un 36 %.</span><span class="pill done">Publicado</span></div>
+      <div class="row"><span class="row-n">03</span><span class="row-t">LightGBM y XGBoost</span><span class="row-d">El resultado incómodo: la logística gana en las tres métricas.</span><span class="pill done">Publicado</span></div>
+      <div class="row"><span class="row-n">04</span><span class="row-t">Explicabilidad con SHAP</span><span class="row-d">Del ranking global a explicar a un solicitante concreto.</span><span class="pill done">Publicado</span></div>
+      <div class="row"><span class="row-n">05</span><span class="row-t">Un memo de crédito escrito por un LLM local</span><span class="row-d">Qwen2.5 vía Ollama, con guardarraíl de atributos protegidos.</span><span class="pill done">Publicado</span></div>
+    </div>
+
+    <div class="band">
+      <div class="band-head">
+        <span class="band-num">PARTE II</span>
+        <span class="band-title">La economía del préstamo</span>
+        <span class="band-note">Por qué existe todo esto</span>
+      </div>
+      <div class="row"><span class="row-n">06</span><span class="row-t">¿Por qué presta dinero un banco?</span><span class="row-d">Margen, transformación de plazos y <code>EL = PD × LGD × EAD</code>. De dónde sale de verdad esa matriz 5:1.</span><span class="pill wip">En curso</span></div>
+      <div class="row"><span class="row-n">07</span><span class="row-t">Lending Club: 2,3 M de solicitudes reales</span><span class="row-d">Tipos de interés e importes de verdad. Y 27 M de solicitudes <em>rechazadas</em>.</span><span class="pill wip">En curso</span></div>
+    </div>
+
+    <div class="band">
+      <div class="band-head">
+        <span class="band-num">PARTE III</span>
+        <span class="band-title">El oficio clásico</span>
+        <span class="band-note">Lo que la industria hace de verdad</span>
+      </div>
+      <div class="row"><span class="row-n">08</span><span class="row-t">WOE, IV y binning monótono</span><span class="row-d">Meter no linealidad en un modelo lineal sin perder auditabilidad. Por qué nadie usa one-hot aquí.</span><span class="pill wip">En curso</span></div>
+      <div class="row"><span class="row-n">09</span><span class="row-t">La scorecard de puntos que firma un comité</span><span class="row-d">Points to double the odds. El artefacto de 10 KB que se despliega en producción.</span><span class="pill wip">En curso</span></div>
+      <div class="row"><span class="row-n">10</span><span class="row-t">Reject inference: solo ves a quien aprobaste</span><span class="row-d">El sesgo de selección que invalida en silencio casi todos los modelos de cartera.</span><span class="pill wip">En curso</span></div>
+    </div>
+
+    <div class="band">
+      <div class="band-head">
+        <span class="band-num">PARTE IV</span>
+        <span class="band-title">El tiempo</span>
+        <span class="band-note">Un préstamo no es una clasificación binaria</span>
+      </div>
+      <div class="row"><span class="row-n">11</span><span class="row-t">Curvas de cosecha y la añada de 2007</span><span class="row-d">Freddie Mac: 50 M de hipotecas con performance mensual. Los datos contienen la crisis.</span><span class="pill wip">En curso</span></div>
+      <div class="row"><span class="row-n">12</span><span class="row-t">Supervivencia en tiempo discreto</span><span class="row-d">La PD tiene estructura temporal: no es un número, es una curva.</span><span class="pill wip">En curso</span></div>
+      <div class="row"><span class="row-n">13</span><span class="row-t">Riesgos competitivos</span><span class="row-d">Que te devuelvan el dinero antes de tiempo también es una pérdida.</span><span class="pill wip">En curso</span></div>
+    </div>
+
+    <div class="band">
+      <div class="band-head">
+        <span class="band-num">PARTE V</span>
+        <span class="band-title">El dinero</span>
+        <span class="band-note">Donde el modelo se convierte en decisión</span>
+      </div>
+      <div class="row"><span class="row-n">14</span><span class="row-t">IFRS 9: la contabilidad que obliga a mirar al futuro</span><span class="row-d">Staging, pérdida esperada a vida y escenarios macro ponderados.</span><span class="pill wip">En curso</span></div>
+      <div class="row"><span class="row-n">15</span><span class="row-t">Basilea IRB: cuánto capital te obliga a guardar</span><span class="row-d">El modelo de Vasicek, pérdida esperada frente a inesperada, y el 99,9 %.</span><span class="pill wip">En curso</span></div>
+      <div class="row"><span class="row-n">16</span><span class="row-t">RAROC: de la PD al precio</span><span class="row-d">Poner precio a un préstamo: prima de riesgo, coste de capital y de fondeo.</span><span class="pill wip">En curso</span></div>
+      <div class="row"><span class="row-n">17</span><span class="row-t">Beneficio, no AUC</span><span class="row-d">La medida EMP. Cuánto vale en euros ese «+0,01 de AUC» del que presumías.</span><span class="pill wip">En curso</span></div>
+    </div>
+
+    <div class="band">
+      <div class="band-head">
+        <span class="band-num">PARTE VI</span>
+        <span class="band-title">Las personas y la ley</span>
+        <span class="band-note">Al otro lado del score hay alguien</span>
+      </div>
+      <div class="row"><span class="row-n">18</span><span class="row-t">Reason codes: la explicación que exige la ley</span><span class="row-d">Adverse action notices. Por qué los bancos no usan SHAP en inferencia.</span><span class="pill wip">En curso</span></div>
+      <div class="row"><span class="row-n">19</span><span class="row-t">Equidad y el Reglamento europeo de IA</span><span class="row-d">El teorema de imposibilidad: no puedes tenerlo todo. Y el crédito como sistema de alto riesgo (Anexo III).</span><span class="pill wip">En curso</span></div>
+    </div>
+
+    <div class="band">
+      <div class="band-head">
+        <span class="band-num">PARTE VII</span>
+        <span class="band-title">La frontera y el motor</span>
+        <span class="band-note">¿Ha cambiado algo de verdad?</span>
+      </div>
+      <div class="row"><span class="row-n">20</span><span class="row-t">¿Han matado los modelos fundacionales a la scorecard?</span><span class="row-d">TabPFN y TabICL contra una scorecard bien construida, medidos por beneficio. Más predicción conformal.</span><span class="pill wip">En curso</span></div>
+      <div class="row"><span class="row-n">21</span><span class="row-t">El motor de decisión</span><span class="row-d">Entra una solicitud; salen score, precio, capital, razones, chequeo de equidad y memo.</span><span class="pill wip">En curso</span></div>
+      <div class="row"><span class="row-n">22</span><span class="row-t">La carpeta que se entrega al regulador</span><span class="row-d">Documentación de riesgo de modelo: lo que nadie enseña y todo el mundo firma.</span><span class="pill wip">En curso</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Los datos</h2>
+      <p>
+        Tres niveles. El nivel 0 va dentro del repositorio: se clona y se ejecuta, sin descargas
+        ni registros. Los otros dos se descargan cuando hacen falta.
+      </p>
+    </div>
+
+    <div class="tiers">
+      <div class="tier">
+        <span class="tier-n">NIVEL 0</span>
+        <h3>German Credit</h3>
+        <span class="tier-size">1.000 filas · 80 KB · incluido</span>
+        <p>Un juguete, y se dice desde el principio: pequeño, ya limpio, sin dimensión temporal. Sirve para atravesar el pipeline entero sin fricción.</p>
+        <div class="tier-un"><b>Desbloquea</b> · Parte I</div>
+      </div>
+      <div class="tier">
+        <span class="tier-n">NIVEL 1</span>
+        <h3>Lending Club</h3>
+        <span class="tier-size">2,3 M aceptadas · 27 M rechazadas</span>
+        <p>Tipos de interés, importes y resultados reales. Y lo raro: las solicitudes denegadas, que casi ningún dataset público publica.</p>
+        <div class="tier-un"><b>Desbloquea</b> · reject inference, beneficio en euros</div>
+      </div>
+      <div class="tier">
+        <span class="tier-n">NIVEL 2</span>
+        <h3>Freddie Mac</h3>
+        <span class="tier-size">hipotecas · performance mensual desde 1999</span>
+        <p>Cada préstamo seguido mes a mes durante años, incluida la crisis financiera. La dimensión temporal que German Credit no tiene.</p>
+        <div class="tier-un"><b>Desbloquea</b> · supervivencia, riesgos competitivos, IFRS 9</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Lo que no vas a encontrar en otro tutorial</h2>
+      <p>
+        Hay mil guías de «predice el impago con XGBoost». Estas seis cosas son las que separan
+        un ejercicio de Kaggle del oficio real.
+      </p>
+    </div>
+
+    <div class="diffs">
+      <div class="diff">
+        <h3>Reject inference con rechazos de verdad</h3>
+        <p>Solo observas si devuelve el dinero quien fue aprobado. Ese sesgo de selección invalida el modelo en silencio, y casi nadie lo enseña porque casi ningún dataset público trae las denegadas. Lending Club sí.</p>
+      </div>
+      <div class="diff">
+        <h3>La amortización anticipada como pérdida</h3>
+        <p>Quien te devuelve el dinero antes de tiempo te cuesta dinero: te quedas sin los intereses que habías provisionado. El impago no es el único evento que compite por el final de un préstamo.</p>
+      </div>
+      <div class="diff">
+        <h3>Beneficio en euros, no décimas de AUC</h3>
+        <p>La medida EMP traduce «he mejorado el AUC un punto» a lo único que le importa a un comité: cuánto dinero es eso sobre la cartera. A veces la respuesta es «nada».</p>
+      </div>
+      <div class="diff">
+        <h3>El capital que el modelo obliga a guardar</h3>
+        <p>La PD no acaba en una decisión de aprobar: entra en una fórmula de Basilea que determina cuánto capital inmoviliza el banco. Ahí es donde un modelo mediocre se vuelve caro de verdad.</p>
+      </div>
+      <div class="diff">
+        <h3>Regulación viva, no un párrafo de relleno</h3>
+        <p>El crédito a personas físicas es sistema de alto riesgo en el Reglamento europeo de IA. Las fechas se han movido y volverán a moverse: se cuenta con lo que hay, cuando lo hay.</p>
+      </div>
+      <div class="diff">
+        <h3>Los resultados incómodos, tal cual</h3>
+        <p>En la Parte I el gradient boosting perdió contra una regresión logística. Se publicó así. Cuando un experimento salga en contra de lo esperado, saldrá en el post: es la parte que enseña.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <p class="eyebrow" style="margin-bottom:.8rem">Dónde se cuenta</p>
+        <p>
+          Código y notebooks en
+          <a href="https://github.com/Aleixgv99/credit-risk-scoring">github.com/Aleixgv99/credit-risk-scoring</a>
+          — código MIT, prosa CC&nbsp;BY&nbsp;4.0. El diario en bruto de cada sesión va en el
+          <span class="mono" style="font-size:.85em">devlog</span>; la versión escrita, en Substack.
+        </p>
+        <p>
+          Lo escribe un ingeniero de ML y analytics, no un economista. Es aprendizaje en público:
+          lo que voy entendiendo, con las dudas y los errores dentro.
+        </p>
+      </div>
+      <div class="disclaimer">
+        <b>Aviso.</b> Material educativo. No es asesoramiento financiero. Los modelos de este
+        proyecto no están validados para tomar decisiones reales de crédito y no deben usarse
+        para ello.
+      </div>
+    </div>
+  </footer>
+
+</div>
