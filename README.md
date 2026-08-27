@@ -48,23 +48,24 @@ y el motor de decisión. En construcción.
 
 ## Empezar
 
+Necesitas [uv](https://docs.astral.sh/uv/).
+
 ```bash
 git clone https://github.com/Aleixgv99/credit-risk-scoring.git
 cd credit-risk-scoring
 
-uv venv --python 3.11
-uv pip install -r requirements.txt
+make sync          # entorno + paquete creditrisk en modo editable
 uv run jupyter lab
 ```
 
-Los datos de la Parte I (German Credit, 1000 filas) van incluidos en el repo: no hay
-que descargar nada.
+Los datos de la Parte I (German Credit, 1000 filas) van **incluidos en el repo**: no hay
+que descargar nada ni registrarse en ningún sitio.
 
-**Ejecuta los notebooks en orden (00 → 05).** Cada uno guarda en `models/` artefactos
-que el siguiente carga. `models/` no se versiona a propósito: los pickles se rompen al
-cambiar de versión de scikit-learn.
+**Ejecuta los notebooks en orden (00 → 05).** Cada uno guarda en `models/` artefactos que
+el siguiente carga. `models/` no se versiona a propósito: los pickles se rompen al cambiar
+de versión de scikit-learn. Para regenerarlos todos de golpe: `make notebooks`.
 
-Dependencias de sistema (solo para el notebook 03 y el 05):
+Dependencias de sistema (solo notebooks 03 y 05):
 
 ```bash
 brew install libomp                       # LightGBM en macOS
@@ -72,12 +73,24 @@ brew install ollama                       # notebook 05 (LLM local)
 ollama pull qwen2.5:7b-instruct           # 4.7 GB
 ```
 
+Si no las instalas, los notebooks 00-02 y 04 funcionan igual.
+
+Otros comandos: `make test`, `make lint`, `make help`.
+
 ## Estructura
 
-- `notebooks/` — el curso, notebook a notebook
+- `notebooks/` — el curso, notebook a notebook. **La narrativa.**
+- `src/creditrisk/` — el vocabulario: lo que un notebook reutiliza de otro, o lo que
+  tiene una respuesta correcta y por tanto se puede testear.
+- `tests/` — sobre todo fórmulas con valor de referencia publicado, y las cifras que
+  aparecen en los posts (`test_published_numbers.py`).
 - `data/raw/` — German Credit original (UCI)
 - `notes/` — apuntes de referencia destilados (conceptos, no diario)
 - `devlog.md` — diario de sesión a sesión, material en bruto para los posts
+
+Los módulos entran en `src/` **detrás** de la escritura, nunca por delante: una función
+se mueve al paquete cuando un segundo notebook la necesita, o cuando es una fórmula
+verificable. Si no, se queda a la vista en el notebook, que es donde el lector la lee.
 
 ## Dataset
 

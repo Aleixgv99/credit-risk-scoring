@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Lunes 6:00 UTC: que una rotura de dependencias aparezca un lunes
+    # y no a mitad de escribir un post.
+    - cron: "0 6 * * 1"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Instalar dependencias
+        run: uv sync --extra boosting --extra explain --group dev
+
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Tests
+        run: uv run pytest -q
+
+      - name: Notebooks 00-05 de punta a punta
+        # El 05 necesita Ollama (4.7 GB), que no cabe en CI: se excluye.
+        run: |
+          uv run pytest --nbmake \
+            notebooks/00_exploracion_german_credit.ipynb \
+            notebooks/01_baseline_logreg.ipynb \
+            notebooks/02_evaluacion_costes.ipynb \
+            notebooks/03_gradient_boosting.ipynb \
+            notebooks/04_shap_explicabilidad.ipynb

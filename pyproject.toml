@@ -45,6 +45,10 @@ packages = ["src/creditrisk"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Los notebooks son la narrativa publicada, no código de producción: un import
+# "sin usar" suele ser deliberado (enseñar qué importarías), y reformatearlos
+# obligaría a republicar posts que ya se han leído.
+extend-exclude = ["notebooks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
