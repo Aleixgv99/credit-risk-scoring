@@ -77,6 +77,21 @@ Si no las instalas, los notebooks 00-02 y 04 funcionan igual.
 
 Otros comandos: `make test`, `make lint`, `make help`.
 
+## Documentación
+
+- **[docs/roadmap.html](docs/roadmap.html)** — el mapa visual del curso: las 7 partes, las 23
+  entregas y qué desbloquea cada dataset.
+- **[docs/ingenieria.md](docs/ingenieria.md)** — por qué existe cada pieza de ingeniería,
+  explicado desde cero: los tests, el Makefile, CI, `uv`, la estructura del paquete, y qué se
+  descartó y por qué.
+- **[docs/bibliografia.md](docs/bibliografia.md)** — libros, papers y fuentes primarias,
+  organizados por parte del curso.
+- **[docs/calendario.md](docs/calendario.md)** — plan editorial: 21 semanas, regla del
+  colchón, válvulas de escape y la doctrina de diferenciación.
+- **[notes/](notes/)** — apuntes de referencia. Empezando por las
+  [trampas del dataset de Lending Club](notes/01-trampas-lending-club.md), que conviene leer
+  antes de tocarlo.
+
 ## Estructura
 
 - `notebooks/` — el curso, notebook a notebook. **La narrativa.**
